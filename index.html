@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estratégia do Evento — Majenna + Glow</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  .step[id] { scroll-margin-top: 12px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: #fafafa;
+    color: #1a1a1a;
+    line-height: 1.6;
+    padding: 32px 16px 80px;
+  }
+  .container { max-width: 800px; margin: 0 auto; }
+  header { margin-bottom: 32px; }
+  h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .subtitle {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .step {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 30px 26px;
+    margin-bottom: 18px;
+  }
+  .step-number {
+    display: inline-block;
+    background: #1a1a1a;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    line-height: 1.25;
+  }
+  h2 .step-number { margin-right: 12px; flex-shrink: 0; }
+  h3 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #444;
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+  p { margin-bottom: 10px; color: #333; font-size: 15px; }
+  ul, ol { padding-left: 24px; margin-bottom: 12px; }
+  li { margin-bottom: 8px; font-size: 15px; color: #333; }
+  strong { color: #1a1a1a; font-weight: 600; }
+
+  .callout {
+    background: #fff7e0;
+    border-left: 3px solid #d4a800;
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+    color: #5a4a00;
+    line-height: 1.6;
+  }
+  .callout strong { color: #4a3a00; }
+
+  .insight {
+    background: #f0faf3;
+    border-left: 3px solid #1a7a3e;
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+    color: #2a4a35;
+    line-height: 1.6;
+  }
+  .insight strong { color: #1a7a3e; }
+
+  .danger {
+    background: #fde8e8;
+    border-left: 3px solid #b42318;
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+    color: #6b1a14;
+    line-height: 1.6;
+  }
+  .danger strong { color: #b42318; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 14px;
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e5e5;
+    vertical-align: top;
+  }
+  th {
+    background: #f5f5f5;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #555;
+    font-weight: 600;
+  }
+  tr:last-child td { border-bottom: none; }
+  .compare-row td:nth-child(2) { color: #888; }
+  .compare-row td:nth-child(3) { color: #1a7a3e; font-weight: 600; }
+
+  .script {
+    background: #f5f1ea;
+    border: 1px solid #e5dec9;
+    border-left: 3px solid #8b6f47;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #4a3a20;
+    font-style: italic;
+    line-height: 1.65;
+  }
+  .script::before {
+    content: '💬';
+    margin-right: 6px;
+    font-style: normal;
+  }
+  .script strong { color: #4a3a20; font-style: normal; }
+
+  .timeline {
+    list-style: none;
+    padding-left: 0;
+  }
+  .timeline li {
+    padding: 12px 0 12px 100px;
+    position: relative;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .timeline li:last-child { border-bottom: none; }
+  .timeline-when {
+    position: absolute;
+    left: 0;
+    top: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b6f47;
+    background: #faf6ed;
+    padding: 3px 8px;
+    border-radius: 4px;
+    min-width: 84px;
+    text-align: center;
+  }
+
+  .videos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .video-card {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 13px;
+  }
+  .video-card-num {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #8b6f47;
+    margin-bottom: 6px;
+  }
+  .video-card-title {
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .video-card-when {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+  }
+
+  .mix-bar {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr 1fr;
+    gap: 4px;
+    margin: 16px 0 10px;
+  }
+  .mix-cell {
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .mix-cell-1 { background: #8b6f47; }
+  .mix-cell-2 { background: #b89c75; }
+  .mix-cell-3 { background: #c4ad8a; }
+  .mix-cell-4 { background: #c8b08f; }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #888;
+    font-size: 12px;
+  }
+
+  .checklist-phase {
+    margin-bottom: 22px;
+  }
+  .checklist-phase-title {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+    background: #1a1a1a;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .checklist-phase-title small {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    opacity: 0.7;
+    margin-left: 6px;
+    font-size: 12px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    gap: 12px;
+    transition: opacity 0.2s;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    cursor: pointer;
+    flex-shrink: 0;
+    accent-color: #1a7a3e;
+  }
+  .check-item label {
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #333;
+    flex: 1;
+  }
+  .check-item input[type="checkbox"]:checked + label {
+    text-decoration: line-through;
+    color: #999;
+  }
+
+  .progress-box {
+    background: #fdfaf3;
+    border: 1px solid #ebe6dd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .progress-bar-outer {
+    flex: 1;
+    height: 10px;
+    background: #ebe6dd;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    background: #1a7a3e;
+    width: 0%;
+    transition: width 0.4s;
+  }
+  .progress-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    font-variant-numeric: tabular-nums;
+    min-width: 65px;
+    text-align: right;
+  }
+  .reset-btn {
+    background: transparent;
+    border: 1px solid #d4cfc4;
+    color: #6b5536;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .reset-btn:hover { background: #fff; }
+
+  .toc {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+  }
+  .toc-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-bottom: 10px;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 22px;
+  }
+  .toc li {
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #333;
+  }
+  .toc li a {
+    color: #1a1a1a;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .toc li a:hover { text-decoration: underline; }
+
+  @media (max-width: 600px) {
+    body { padding: 16px 10px 50px; line-height: 1.55; }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; }
+    h2 { font-size: 18px; align-items: flex-start; line-height: 1.3; margin-bottom: 14px; }
+    h2 .step-number { margin-top: 2px; width: 24px; height: 24px; line-height: 24px; font-size: 11px; }
+    h3 { font-size: 12px; margin-top: 16px; }
+    p, li { font-size: 14px; }
+    .step { padding: 20px 16px; margin-bottom: 14px; }
+    .callout, .insight, .danger, .script { padding: 12px 14px; font-size: 13px; }
+    table { font-size: 12px; }
+    th, td { padding: 8px 6px; }
+    .timeline li { padding-left: 0; padding-top: 32px; padding-bottom: 10px; }
+    .timeline-when { top: 6px; font-size: 10px; min-width: auto; padding: 2px 7px; }
+    .videos-grid { grid-template-columns: 1fr; }
+    .mix-bar { grid-template-columns: 1fr 1fr; }
+    .mix-cell { padding: 8px 10px; font-size: 11px; }
+    .toc { padding: 14px 16px; }
+    .toc li { font-size: 13px; }
+  }
+
+  @media (max-width: 420px) {
+    h1 { font-size: 20px; }
+    h2 { font-size: 17px; }
+    .step { padding: 18px 14px; }
+
+    /* Tabelas viram cards empilhados em telas muito pequenas */
+    table.stack-mobile thead { display: none; }
+    table.stack-mobile, table.stack-mobile tbody, table.stack-mobile tr, table.stack-mobile td { display: block; width: 100%; }
+    table.stack-mobile tr {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+    }
+    table.stack-mobile td {
+      border: none;
+      padding: 4px 0;
+      text-align: left !important;
+    }
+    table.stack-mobile td:first-child {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Estratégia do Evento — Majenna + Glow</h1>
+  <p class="subtitle">Como dominar o que a Via Rose ainda não fez: <strong>evento físico, comunidade ativa de mulheres da região e curadoria com carinho</strong>. Plano do que fazer 30 dias antes do evento até 7 dias depois.</p>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">O que tem nesse documento</div>
+  <ol>
+    <li><a href="#s0">Por que esse plano funciona</a></li>
+    <li><a href="#s1">O evento — formato e dinâmica</a></li>
+    <li><a href="#s2">A Demi — usar uma vez, sem virar refém</a></li>
+    <li><a href="#s3">As afiliadas — sua maior força escondida</a></li>
+    <li><a href="#s4">O grupo VIP no WhatsApp</a></li>
+    <li><a href="#s5">Indicação que paga — quem traz amiga ganha desconto</a></li>
+    <li><a href="#s6">Pré-coleção no grupo — a tática que muda tudo</a></li>
+    <li><a href="#s7">Como se diferenciar da Via Rose</a></li>
+    <li><a href="#s8">Como evitar que a Via Rose copie a estratégia</a></li>
+    <li><a href="#s9">Várias linhas dentro da Majenna</a></li>
+    <li><a href="#s10">Cadastro das clientes — planilha simples</a></li>
+    <li><a href="#s11">O dia do evento — pitch e cronograma</a></li>
+    <li><a href="#s12"><strong>✓ Checklist completo — passo a passo</strong></a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<div class="step" id="s0">
+  <h2><span class="step-number">0</span>Por que esse plano funciona</h2>
+  <p>A Via Rose ganhou o jogo do <strong>volume com a Demi</strong> e ainda <strong>tem loja física</strong> — duas vantagens grandes. Tentar vencer ela nesses jogos é entrar perdendo. O plano não é vencer ela <em>onde ela está forte</em> — é <strong>criar um jogo paralelo onde ela não está</strong>.</p>
+
+  <div class="callout">
+    <strong>Onde estão a Via Rose e a Majenna hoje:</strong><br>
+    <strong>Via Rose tem:</strong> loja física + Demi fidelizada + site no ar (~330 visitas/mês) + <strong>grupo de WhatsApp ativo</strong>. Forte no offline, na influencer, e já tem comunidade básica rodando.<br>
+    <strong>Majenna tem:</strong> curadoria autoral + parceria potencial com a Giulia (Glow) + relação afetiva com clientes. Ainda não tem nem site nem grupo. O diferencial que pode ser construído está em <em>fazer o que a Via Rose ainda não fez (evento físico experiencial) e fazer o que ela já faz (grupo) num formato melhor</em>.
+  </div>
+
+  <h3>Os 3 eixos onde a Majenna pode ganhar</h3>
+  <ul>
+    <li><strong>Evento físico experiencial (a Via Rose ainda não fez)</strong> — esse é <em>o</em> diferencial concreto. Via Rose tem loja física aberta, mas <strong>nunca fez um evento</strong> com influencer + multi-categoria + experiência curada. Quem fizer primeiro em PG vira referência.</li>
+    <li><strong>Grupo VIP com formato melhor</strong> — Via Rose tem grupo, mas é só de roupa (mono-categoria, conteúdo unilateral, sem voz das clientes). Majenna pode rodar com <em>pré-coleção votada + multi-categoria com Glow + interação real</em>. Ter grupo é o mínimo que todo mundo já tem; o jogo se ganha na qualidade dele.</li>
+    <li><strong>Multi-categoria (Majenna + Glow)</strong> — Via Rose vende só roupa. Majenna + Glow vendem <strong>roupa + estética + cuidado pessoal</strong>. Resolve mais dores num lugar só, e a parceria com a Giulia dá fôlego pra eventos e divulgação mútua.</li>
+  </ul>
+
+  <div class="insight">
+    <strong>E o evento físico — onde se encaixa nisso?</strong> O evento <em>não é um diferencial permanente</em>. É uma <strong>jogada tática pra fechar o gap da loja física</strong>. Via Rose tem espaço próprio onde a cliente experimenta. Majenna não — mas eventos pontuais com a Glow neutralizam essa desvantagem a um custo quase zero, e ainda servem pra povoar o grupo VIP. Eventos repetidos a cada 60-90 dias substituem o custo de uma loja física fixa.
+  </div>
+
+  <div class="callout">
+    <strong>E o site? Não é prioridade agora.</strong> A Via Rose tem site e tem apenas 330 visitas/mês — ou seja, o site dela não é a alavanca real (a alavanca é a Demi + a loja física). Pra Majenna, construir um site bonito agora seria <em>gastar energia onde ainda não precisa</em>: 90 dias de esforço pra atrair 50 visitas/mês. <strong>Foco zero em site nos próximos 90 dias.</strong> O canal primário vai ser <em>Instagram + Grupo VIP no WhatsApp</em>. Site bonito pode entrar como Fase 2 (depois que o grupo tiver 300+ pessoas e vendas recorrentes acontecendo).
+  </div>
+
+  <div class="insight">
+    <strong>A visão maior — pra onde isso vai:</strong> não é só "vender mais roupa da Majenna". É <strong>construir a comunidade feminina prática de Ponta Grossa e região</strong> — Castro, Carambeí, Tibagi, Telêmaco Borba — curada pela Majenna como marca-anfitriã. Roupa é o ponto de entrada; o ativo de longo prazo é uma rede de mulheres que confia na curadoria da Carol pra <em>roupa, estética, cuidado, autocuidado, eventos e o que mais entrar como parceiro</em>. Em 18 meses, "estar no grupo da Majenna" vira sinônimo de "estar dentro do que acontece pra mulher em PG".
+  </div>
+
+  <div class="insight">
+    <strong>Resultado esperado em 90 dias:</strong> grupo VIP com 200-300 mulheres ativas, 1 evento físico realizado com 3-4 parceiras de categorias diferentes, base de cliente com 100+ cadastros (dados, aniversário, tamanho), recompra subindo de ~0% pra 30%.
+  </div>
+</div>
+
+<!-- 1 -->
+<div class="step" id="s1">
+  <h2><span class="step-number">1</span>O evento — formato e dinâmica</h2>
+
+  <p>O evento responde a uma pergunta concreta: <em>"se a Via Rose tem loja física e a Majenna não, como a Majenna resolve a dor da cliente que não quer comprar online sem experimentar?"</em>. A resposta não é "abrir loja física" (caro: aluguel + funcionário + estoque exposto + manutenção). É <strong>fazer eventos a cada 60-90 dias na Glow</strong>: custo quase zero, mesma experiência de prova, e ainda alimenta o grupo VIP.</p>
+
+  <h3>Setup</h3>
+  <ul>
+    <li><strong>Local:</strong> espaço da Glow (parceria com Giulia) — custo zero de aluguel</li>
+    <li><strong>Duração:</strong> 4 horas (das 15h às 19h, ou similar) — curto pra criar densidade, longo pra dar fluxo</li>
+    <li><strong>Capacidade alvo:</strong> 40-60 pessoas presentes (ainda assim, cadastrar 200+ no grupo VIP é a meta real)</li>
+    <li><strong>Entrada:</strong> exclusiva pra quem cadastrou no grupo VIP antes — gatilho de pertencimento</li>
+  </ul>
+
+  <h3>Dinâmica do dia (cronograma de 4 horas)</h3>
+  <ul class="timeline">
+    <li><span class="timeline-when">+0h</span><strong>Chegada e welcome</strong>: bebida leve (espumante, água saborizada), música baixa, ambiente clean. Já tem placa de QR code do grupo VIP em pontos estratégicos.</li>
+    <li><span class="timeline-when">+0:30h</span><strong>Apresentação da pré-coleção</strong> (a tática matadora, ver bloco 5): Carol revela 8-12 peças que ainda <em>não foram compradas do fornecedor</em>. Anuncia que peças vendidas no dia chegam em 1 semana.</li>
+    <li><span class="timeline-when">+1h</span><strong>Demonstração Glow</strong>: Giulia faz um mini-procedimento ao vivo (limpeza expressa, demo de skincare). Atrai público dela, dá legitimidade à parceria.</li>
+    <li><span class="timeline-when">+1:30h</span><strong>Provas e vendas presenciais</strong>: provador armado, peças disponíveis. Resolve a dor central: "não posso comprar online porque não experimento".</li>
+    <li><span class="timeline-when">+3h</span><strong>Encerramento com revelação</strong>: anúncio do próximo evento OU do cupom exclusivo do grupo VIP. Ninguém sai sem saber qual a próxima ação.</li>
+    <li><span class="timeline-when">+3:30h</span><strong>Resto da hora pra fechamentos individuais</strong> e foto com a Demi (se ela estiver presente).</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Detalhe que muda tudo:</strong> tem um "porteiro" de fato. Alguém com lista impressa do grupo VIP, conferindo nome. Quem não tá no grupo escaneia o QR na hora e vira "convidada de última hora". Isso cria a sensação de evento exclusivo (mesmo sendo aberto).
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="step" id="s2">
+  <h2><span class="step-number">2</span>A influencer — Demi sem virar refém</h2>
+
+  <p>A Via Rose fez exatamente o oposto: <strong>fidelizou a Demi e virou refém</strong>. Se a Demi sai do ar, a Via Rose perde 70% da alavanca. A Majenna não vai cair nessa.</p>
+
+  <h3>Modelo de contratação</h3>
+  <ul>
+    <li>Contratar a Demi <strong>uma vez</strong> pro evento (não fidelidade mensal)</li>
+    <li>Custo estimado: R$ 1.500 a 3.000 dependendo do pacote</li>
+    <li>Dividir custo com a Giulia (Glow) se ela quiser entrar — caso contrário, Carol banca</li>
+    <li>Negociar 3 vídeos curtos no contrato com <strong>uso vitalício</strong> (cláusula importante)</li>
+  </ul>
+
+  <h3>Os 3 vídeos a gravar com ela</h3>
+  <div class="videos-grid">
+    <div class="video-card">
+      <div class="video-card-num">Vídeo 01</div>
+      <div class="video-card-title">Chamada pro grupo VIP</div>
+      <div class="video-card-when">Roda como tráfego pago a partir do D-15</div>
+      <p>Demi falando direto pra mulher de PG: "tem um grupo aqui da cidade que mistura ofertas de roupa diferenciada com estética e cuidado pessoal — eu tô dentro e te chamo pra entrar". Link → grupo.</p>
+    </div>
+    <div class="video-card">
+      <div class="video-card-num">Vídeo 02</div>
+      <div class="video-card-title">Chamada pro evento</div>
+      <div class="video-card-when">Roda do D-7 ao D-1</div>
+      <p>Demi anunciando: "tem evento dia X no espaço da Glow. Vou tá lá, com peças exclusivas que só rolam nesse dia. Vagas limitadas pra quem tá no grupo VIP".</p>
+    </div>
+    <div class="video-card">
+      <div class="video-card-num">Vídeo 03</div>
+      <div class="video-card-title">Ao vivo no dia</div>
+      <div class="video-card-when">Roda nas 4h do evento</div>
+      <p>Demi gravando no local: "tá rolando AGORA o evento na Glow, ainda dá tempo de vir, tem peça boa, tem espumante, vem". Gera medo de ficar de fora pra quem ficou em casa.</p>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Jogada esperta:</strong> os vídeos 1 e 3 falam do <strong>grupo VIP</strong>, não da marca Majenna. Isso protege contra a Via Rose copiar (ela ia se associar à Demi outra vez? Sim, mas o grupo VIP fica). E protege a Demi de parecer "vendida" à Majenna.
+  </div>
+
+  <div class="danger">
+    <strong>Cláusulas obrigatórias no contrato com a Demi:</strong>
+    <ul style="margin-top: 8px; margin-bottom: 0;">
+      <li>Direito de uso vitalício dos 3 vídeos</li>
+      <li>Possibilidade de uso em tráfego pago (custo extra se for o caso)</li>
+      <li>Sem exclusividade — Majenna pode contratar outras influencers em paralelo</li>
+      <li>Demi não pode promover concorrente direto (Via Rose) por X dias antes/depois do evento</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 3 NOVA: AFILIADAS -->
+<div class="step" id="s3">
+  <h2><span class="step-number">3</span>As afiliadas — sua maior força escondida</h2>
+
+  <p>Esse é <strong>o ativo mais subestimado</strong> do plano. O poder de UMA Demi (50k+ seguidores) é alto, único e caro. O poder de <strong>10 micro-influencers locais</strong> (cada uma com 5-15k seguidores em PG e região) é <em>igual ou maior</em> — e a custo de conseguir cliente fica próxima de zero.</p>
+
+  <div class="insight">
+    <strong>Por que micros vencem em Ponta Grossa:</strong>
+    <ul style="margin-top: 8px; margin-bottom: 0;">
+      <li><strong>Autenticidade</strong>: parece "uma amiga real" recomendando, não publicidade</li>
+      <li><strong>Ocupar muito espaço local</strong>: 10 micros postando = 50-100 mil visualizações combinadas em Ponta Grossa</li>
+      <li><strong>Custo zero adiantado</strong>: paga só por venda (comissão 10-15%)</li>
+      <li><strong>Proteção</strong>: depois de fechadas com Majenna, custa pra Via Rose recompor a mesma rede</li>
+      <li><strong>Variedade de nicho</strong>: cada uma atinge um público específico (fitness, lifestyle, mães, gastronomia)</li>
+    </ul>
+  </div>
+
+  <h3>Quem mapear em Ponta Grossa e região</h3>
+  <p>Carol vira <strong>curadora da própria rede</strong>. Critério geral: 5k-20k seguidores reais, engajamento &gt; 3%, audiência LOCAL, estética compatível.</p>
+  <ul>
+    <li><strong>Tinski / rainhas locais e ex-rainhas</strong> — visibilidade alta, validadas em eventos da cidade (Kiara, Mary, etc)</li>
+    <li><strong>Estudantes universitárias</strong> com perfil ativo (UEPG, FAG, UTFPR)</li>
+    <li><strong>Profissionais autônomas femininas</strong> (advogada, dentista, esteticista, nutricionista — todas com 5k+)</li>
+    <li><strong>Mães com perfil lifestyle</strong> — "ela é uma de nós"</li>
+    <li><strong>Fitness e wellness</strong> — academias, corrida, yoga, pilates</li>
+    <li><strong>Gastronomia</strong> — perfis fortes de restaurante/café (cobre eventos da Majenna naturalmente)</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Meta da fase 1:</strong> mapear 20 candidatas, mandar DM pras 10 melhores, fechar com 6-8 ativas no primeiro trimestre.
+  </div>
+
+  <h3>Critérios pra escolher (não é qualquer uma)</h3>
+  <ul>
+    <li>5k a 20k seguidores <strong>reais</strong> (não comprados — checar com Hypeauditor ou olhando os comentários)</li>
+    <li>Engajamento médio acima de <strong>3%</strong> (curtidas + comentários ÷ seguidores)</li>
+    <li>Stories postados pelo menos 3x por semana</li>
+    <li>Audiência majoritariamente <strong>local</strong> (PG/região) — não nacional dispersa</li>
+    <li>Estética compatível com curadoria Majenna</li>
+    <li>Já consome de Majenna ou demonstra abertura — não influencer ativa da Via Rose ou concorrente</li>
+  </ul>
+
+  <h3>Modelo de afiliação (proposta de termos)</h3>
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Como funciona</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cupom único</strong></td>
+        <td>Cada afiliada tem cupom nominal (ex: <code>JULIA10</code>) que dá 10% de desconto pra audiência dela</td>
+      </tr>
+      <tr>
+        <td><strong>Comissão</strong></td>
+        <td>10-15% sobre venda confirmada, paga via Pix no dia 5 de cada mês</td>
+      </tr>
+      <tr>
+        <td><strong>Permuta de peças</strong></td>
+        <td>Carol envia 1-3 peças/mês pra criar conteúdo (escolha conjunta — não joga qualquer peça)</td>
+      </tr>
+      <tr>
+        <td><strong>Conteúdo mínimo</strong></td>
+        <td>2 posts no feed + 4 stories/mês mencionando Majenna</td>
+      </tr>
+      <tr>
+        <td><strong>Validação de tom</strong></td>
+        <td>Carol aprova o conteúdo antes da publicação (mantém o tom da marca)</td>
+      </tr>
+      <tr>
+        <td><strong>Sem exclusividade dela</strong></td>
+        <td>Afiliada pode trabalhar com outras lojas — exceto Via Rose. Isso é cláusula.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Como recrutar — script de abordagem (DM)</h3>
+  <div class="script">
+    "Oi [nome], tudo bem? Sou a Carol, da Majenna. Acompanho seu perfil há um tempo e gosto demais do seu estilo — mulheres como você, com presença autêntica em Ponta Grossa, são o tipo que veste a Majenna.<br><br>
+    Tô abrindo seleção pra um programa de afiliação enxuto: <strong>~10 mulheres da cidade que recebem peças exclusivas e ganham comissão por indicações</strong>. Sem mensalidade, sem amarra — só vale a pena se valer pra você.<br><br>
+    Topa uma conversa rápida?"
+  </div>
+
+  <h3>Como amplificar (1 + 1 = 3)</h3>
+  <ul>
+    <li><strong>Posts em collab</strong> — feed que aparece no perfil das duas, dobra alcance</li>
+    <li><strong>Story takeover</strong> — 1x por mês uma afiliada conduz os stories da Majenna por um dia (gera novidade + atrai audiência dela pro perfil Majenna)</li>
+    <li><strong>Encontro exclusivo das afiliadas</strong> — pré-evento (só elas, fica meio dia antes do evento principal). Sentem-se cuidadas, postam mais</li>
+    <li><strong>Repost automático</strong> — toda história que afiliada postar mencionando Majenna vai pro story do perfil principal</li>
+    <li><strong>Lançamento coordenado</strong> — as 10 postam no mesmo dia a nova coleção (mais de 100 mil visualizações combinadas na cidade no mesmo dia)</li>
+  </ul>
+
+  <h3>Cronograma de implantação</h3>
+  <ul class="timeline">
+    <li><span class="timeline-when">Sem 1</span>Mapear 20 candidatas (planilha com @, seguidores, engajamento, estilo, contato).</li>
+    <li><span class="timeline-when">Sem 2</span>Mandar DM pras 10 melhores. Conversar com quem topar.</li>
+    <li><span class="timeline-when">Sem 3</span>Fechar com 5-8 afiliadas. Mandar contrato simples por WhatsApp + cupom personalizado.</li>
+    <li><span class="timeline-when">Sem 4</span>Mandar permuta + briefing de tom de marca. Primeiros conteúdos começam.</li>
+    <li><span class="timeline-when">Sem 5+</span>Acompanhar resultado (cupons usados, comissões pagas, engajamento). Renovar/expandir.</li>
+  </ul>
+
+  <div class="danger">
+    <strong>Cuidado importante:</strong> não copia o modelo Via Rose com a Demi. A afiliada <em>não pode parecer "a porta-voz" da Majenna</em> — dá impressão de loja "vendida" pra uma só. <strong>Carol é o rosto da marca. As afiliadas são vozes secundárias que recomendam</strong>. Por isso o número certo é 8-10, não 1-2.
+  </div>
+</div>
+
+<!-- 4 (ANTIGA 3) -->
+<div class="step" id="s4">
+  <h2><span class="step-number">4</span>O grupo VIP de WhatsApp — coração da estratégia</h2>
+
+  <p>O grupo é o que <strong>fica</strong> depois do evento. É o ativo de longo prazo. Tudo o resto (Demi, evento, anúncio) serve pra povoar esse grupo.</p>
+
+  <div class="callout">
+    <strong>Importante: a Via Rose também tem grupo.</strong> Não é diferencial ter um — é o mínimo que todo mundo já tem. O diferencial está em <em>como rodar</em>: multi-categoria (Majenna + Glow), pré-coleção votada, voz das clientes no conteúdo. Se o grupo da Majenna for igualzinho ao da Via Rose, perdeu. Se for mais útil pra cliente (resolve dor de roupa E dor de cuidado pessoal num lugar só), virou referência.
+  </div>
+
+  <h3>Pitch pra entrar no grupo</h3>
+  <p>O anúncio precisa prometer algo que <em>nem o grupo da Via Rose nem o da Glow sozinha promete</em>. A força é a combinação multi-categoria.</p>
+
+  <div class="script">
+    "Mulher de Ponta Grossa: ofertas de roupa diferenciada, estética e cuidado pessoal, num grupo só. Pré-coleções antes de todo mundo. Eventos exclusivos. Vagas limitadas. <strong>[entrar no grupo]</strong>"
+  </div>
+
+  <p>Esse copy serve pra: bio da Majenna, bio da Glow, post de feed das duas, vídeo da Demi (vídeo 01), tráfego pago.</p>
+
+  <h3>Mix de conteúdo (4 mensagens por semana, no máximo)</h3>
+  <p>Tem que dosar. Spam comercial mata o grupo em 30 dias. Use esse mix:</p>
+
+  <div class="mix-bar">
+    <div class="mix-cell mix-cell-1">2x oferta / peça nova<br>(Majenna)</div>
+    <div class="mix-cell mix-cell-2">1x conteúdo de moda / dica de styling</div>
+    <div class="mix-cell mix-cell-3">1x conteúdo Glow<br>(dica skincare / oferta)</div>
+    <div class="mix-cell mix-cell-4">enquetes esporádicas (1x/semana)</div>
+  </div>
+
+  <h3>Conteúdos que MATAM o grupo (não fazer)</h3>
+  <div class="danger">
+    <ul style="margin: 0;">
+      <li><strong>"Bom dia, lindas!"</strong> sem propósito — queima atenção, vira ignorável</li>
+      <li><strong>Oferta genérica sem peça mostrada</strong> — "tem promoção, chama no PV" não funciona</li>
+      <li><strong>Áudios longos</strong> — ninguém escuta. Use texto + imagem.</li>
+      <li><strong>Conversa pessoal</strong> entre Carol e cliente A — manda no PV. Grupo é canal de marca.</li>
+      <li><strong>Mais de 5 mensagens em um dia</strong> — gera "silenciar grupo" em massa</li>
+    </ul>
+  </div>
+
+  <h3>Conteúdos que ENGAJAM</h3>
+  <ul>
+    <li><strong>Pré-coleção exclusiva</strong>: "essa peça eu trago da Demi ou não? Reage 👍 ou 👎" (vira termômetro de compra)</li>
+    <li><strong>Look do dia</strong>: foto da Carol vestindo + onde comprar combinando</li>
+    <li><strong>Antes-depois</strong> de cliente: foto da cliente vestindo (com permissão) — virou prova social viva</li>
+    <li><strong>Dica de Giulia</strong>: "skin tip da semana: protetor solar com tom" + foto do produto</li>
+    <li><strong>Cupom relâmpago</strong>: "cupom MAGENA15 válido só hoje" — 1x por mês no máximo</li>
+    <li><strong>Aniversariantes do mês</strong>: lista os aniversariantes (com permissão) + presente especial</li>
+  </ul>
+</div>
+
+<!-- 4 -->
+<div class="step" id="s5">
+  <h2><span class="step-number">5</span>Indicação que paga — quem traz amiga ganha desconto</h2>
+
+  <p>Mesma lógica usada no caso de prestação de serviço, adaptada pra produto: <strong>quem indica ganha crédito (não cash)</strong>, porque crédito vira recompra automática.</p>
+
+  <h3>Como funciona</h3>
+  <ul>
+    <li>Cliente que indica uma amiga ganha <strong>R$ 50 de crédito</strong> pra próxima compra</li>
+    <li>Amiga indicada ganha <strong>R$ 50 de desconto</strong> na primeira compra (em peça acima de R$ 200)</li>
+    <li>O cupom é nominal: "indicada por [nome]" — Carol valida no fechamento</li>
+    <li>Crédito vence em 60 dias (urgência pra recompra)</li>
+  </ul>
+
+  <h3>Como divulgar no grupo</h3>
+  <div class="script">
+    "Sabia que indicação vale dinheiro aqui na Majenna? Você indica uma amiga, ela ganha <strong>R$ 50</strong> na primeira compra dela — <strong>você ganha R$ 50 em crédito</strong> pra usar na próxima sua. Quanto mais amiga, mais peça. 😉"
+  </div>
+
+  <div class="insight">
+    <strong>Por que crédito e não cash:</strong> dinheiro a cliente saca e some. Crédito de R$ 50 com vencimento de 60 dias trava recompra: ela vai voltar pra usar. custo de conseguir cliente negativo + total que a cliente gasta com você ao longo do tempo crescendo.
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="step" id="s6">
+  <h2><span class="step-number">6</span>Pré-coleção no grupo — a tática que muda tudo</h2>
+
+  <p>Essa ideia veio na conversa e é <strong>genial pra reduzir capital empatado</strong>. Hoje a loja compra peças baseada em chute. Com pré-coleção, ela compra baseada em <em>venda já confirmada</em>.</p>
+
+  <h3>Como funciona (rotina semanal)</h3>
+  <ul class="timeline">
+    <li><span class="timeline-when">Domingo</span>Carol pede pro fornecedor "segurar" 8-12 peças até terça-feira (combinado prévio).</li>
+    <li><span class="timeline-when">Segunda</span>Posta no grupo VIP a "curadoria da semana": fotos das peças (do fornecedor), com preço sugerido e tamanhos disponíveis.</li>
+    <li><span class="timeline-when">Terça</span>Janela de venda: <strong>"vai vender apenas o que tiver demanda confirmada até as 18h"</strong>. Cliente paga 50% pra reservar.</li>
+    <li><span class="timeline-when">Quarta</span>Carol compra do fornecedor SÓ as peças vendidas. Zero estoque parado.</li>
+    <li><span class="timeline-when">Quinta–Sex</span>Peças chegam, Carol confere, manda foto da peça em mãos pra cliente, agenda retirada/entrega.</li>
+  </ul>
+
+  <div class="insight">
+    <strong>Resultado prático:</strong> zero peça encalhada, ciclo de caixa de 5-7 dias, cliente se sente parte da curadoria, gatilho de exclusividade ("só quem tava no grupo viu").
+  </div>
+
+  <div class="callout">
+    <strong>Pré-requisito:</strong> tem que combinar isso com o fornecedor antes. Alguns aceitam segurar peças por 2-3 dias, outros não. Vale a pena negociar — Carol pode oferecer pagar antes mesmo sem ter vendido tudo, em troca da exclusividade da curadoria.
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="step" id="s7">
+  <h2><span class="step-number">7</span>Como se diferenciar da Via Rose</h2>
+
+  <p>Não é vencer no jogo dela. É criar um jogo paralelo. Veja onde Majenna ataca:</p>
+
+  <table class="stack-mobile">
+    <thead>
+      <tr>
+        <th>Eixo</th>
+        <th>Via Rose hoje</th>
+        <th>Majenna (a partir desse plano)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="compare-row">
+        <td><strong>Ponto físico</strong></td>
+        <td>Loja física fixa (vantagem dela)</td>
+        <td>Eventos a cada 60-90 dias na Glow — mesma experiência, custo bem menor</td>
+      </tr>
+      <tr class="compare-row">
+        <td><strong>Influencer</strong></td>
+        <td>Refém da Demi (única alavanca)</td>
+        <td>Demi pontual + rede de afiliadas (Tinski, Kiara, Mary...)</td>
+      </tr>
+      <tr class="compare-row">
+        <td><strong>Modelo de venda</strong></td>
+        <td>Catálogo amplo, impulso, estoque empurrado</td>
+        <td>Curadoria autoral + pré-coleção votada no grupo</td>
+      </tr>
+      <tr class="compare-row">
+        <td><strong>Evento físico experiencial</strong></td>
+        <td>Nunca fez</td>
+        <td>Eventos a cada 60-90 dias (Glow) — <em>o</em> diferencial real</td>
+      </tr>
+      <tr class="compare-row">
+        <td><strong>Comunidade no WhatsApp</strong></td>
+        <td>Tem grupo (mono-categoria, só roupa)</td>
+        <td>Grupo multi-categoria (roupa + estética) + pré-coleção votada + voz das clientes</td>
+      </tr>
+      <tr class="compare-row">
+        <td><strong>Relação com cliente</strong></td>
+        <td>One-shot, sem cadastro estruturado</td>
+        <td>CRM com aniversário, tamanho, histórico → recompra ativa</td>
+      </tr>
+      <tr class="compare-row">
+        <td><strong>Multi-categoria</strong></td>
+        <td>Só roupa</td>
+        <td>Roupa + estética (Glow) + cuidado pessoal</td>
+      </tr>
+      <tr class="compare-row">
+        <td><strong>Arquitetura de marca</strong></td>
+        <td>Marca única, linha única</td>
+        <td>Várias linhas na mesma marca: Majenna + Majenna Basics + Majenna Outlet (ver bloco 7)</td>
+      </tr>
+      <tr class="compare-row">
+        <td><strong>Estoque</strong></td>
+        <td>Compra em quantidade, parte encalha</td>
+        <td>Pré-venda no grupo → compra só o vendido</td>
+      </tr>
+      <tr class="compare-row">
+        <td><strong>Posicionamento</strong></td>
+        <td>"A loja da Demi"</td>
+        <td>"A comunidade que se veste e se cuida junto"</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    <strong>Frase-âncora pra Carol decorar:</strong> "A Via Rose tem loja e tem a Demi. A Majenna tem comunidade — gente que escolhe junto, se veste junto e se cuida junto. Loja é prédio. Comunidade é gente."
+  </div>
+
+  <div class="callout">
+    <strong>Honestidade estratégica:</strong> a Via Rose tem vantagens estruturais reais (loja física + Demi). Não dá pra fingir que não tem. O caminho é não brigar nesses eixos, e ganhar nos outros — comunidade, curadoria participativa, multi-categoria, recompra. Esses eixos somados, em 12-18 meses, viram um diferencial que a Via Rose vai ter dificuldade de copiar porque ela já se posicionou como "loja da Demi".
+  </div>
+</div>
+
+<!-- 7 NOVA: DEFENSIBILIDADE -->
+<div class="step" id="s8">
+  <h2><span class="step-number">8</span>Como evitar que a Via Rose copie a estratégia</h2>
+
+  <p>Verdade dura realista: quando o plano der certo, a Via Rose vai copiar. Tem mais dinheiro, tem a Demi fidelizada, tem estrutura. <strong>A pergunta não é "como evitar que copie" — é "como copiar dela vai ser tarde e ineficaz"</strong>. Existem 6 elementos do plano que são naturalmente difíceis de replicar bem, e 4 movimentos ativos que a Majenna pode fazer pra cravar barreira.</p>
+
+  <h3>Os 6 elementos naturalmente difíceis de copiar</h3>
+  <ol>
+    <li><strong>Parceria exclusiva com a Giulia (Glow)</strong> — Via Rose não tem dupla de estética/cuidado pessoal pra fazer evento multi-categoria. Construir essa parceria do zero leva tempo + a Giulia já é "da Majenna" mentalmente.</li>
+    <li><strong>Pré-coleção votada no grupo</strong> — Via Rose opera com estoque empurrado (compra → vende). Mudar pra modelo pré-venda exige reestruturação operacional + treinar fornecedores pra segurar peças. Ela não vai fazer.</li>
+    <li><strong>Várias linhas na mesma marca (Basics + Outlet)</strong> — Via Rose é mono-marca-mono-linha. Expandir pra sub-marcas vira projeto longo (visual, comunicação, públicos). Majenna pode estar com 3 linhas rodando antes da Via Rose lançar 1.</li>
+    <li><strong>Histórico no CRM</strong> — meses de dados (aniversário, tamanho, recompra, padrão de compra). Via Rose começa do zero quando decidir construir CRM.</li>
+    <li><strong>Voz das clientes no grupo</strong> — comunidade ativa leva 6-12 meses pra construir. Conteúdo "produzido" não engaja igual conteúdo orgânico de cliente. Via Rose terá grupo, mas mais frio.</li>
+    <li><strong>Relação afetiva da Carol</strong> — Carol aparecendo, conversando, vestindo as peças → construção de personagem. Insubstituível. Funcionário de Via Rose não tem esse vínculo.</li>
+  </ol>
+
+  <h3>4 movimentos ativos pra cravar barreira</h3>
+
+  <div class="insight" style="margin-top: 0;">
+    <strong>1. Exclusividade da Glow (a mais importante)</strong><br>
+    Combinar com a Giulia: <em>"Glow não participa de eventos de loja de roupa em Ponta Grossa, exceto Majenna. Em troca, Majenna não faz parceria de estética com mais ninguém"</em>. Vínculo formal (pode ser só um acordo escrito por WhatsApp). Quando Via Rose tentar copiar, vai procurar estética parceira — e vai descobrir que a referência da cidade tá ocupada.
+  </div>
+
+  <div class="insight" style="margin-top: 12px;">
+    <strong>2. Velocidade de versão (ficar 1 versão à frente)</strong><br>
+    Quando a Via Rose copia o evento V1, a Majenna já tá no V3 com novas dinâmicas. <strong>Calendário trimestral de upgrade do formato</strong>: a cada 90 dias, o evento ganha algo novo (parceiro novo, dinâmica nova, exclusividade nova). Via Rose sempre vai estar copiando uma versão que a Majenna já abandonou.
+  </div>
+
+  <div class="insight" style="margin-top: 12px;">
+    <strong>3. Network de parceiras locais crescente — o coração da comunidade</strong><br>
+    Cada evento adiciona uma nova categoria/parceira. Em 12 meses, Majenna tem rede de 6-8 parceiras locais que viram o ativo institucional. Via Rose teria que construir essa rede do zero — e <em>parceiras pequenas preferem trabalhar com quem chegou primeiro e quem tem comunidade ativa</em>.
+
+    <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #c5e0d0;">
+      <strong>Categorias de parceiras prioritárias (pra mulheres de PG e região):</strong>
+      <ul style="margin-top: 8px; margin-bottom: 0;">
+        <li><strong>Estética e cuidado pessoal</strong> — Glow (Giulia) já é a âncora</li>
+        <li><strong>Joalheria autoral / acessórios</strong> — peças únicas que combinam com a curadoria Majenna</li>
+        <li><strong>Perfumaria indie / cosmético natural</strong> — marca local ou pequena</li>
+        <li><strong>Lingerie autoral</strong> — fortemente complementar a roupa</li>
+        <li><strong>Calçados femininos</strong> — fechar o look</li>
+        <li><strong>Cabeleireiro/colorista de referência</strong> — parceria pra eventos</li>
+        <li><strong>Florista</strong> — ambiente do evento + venda no dia</li>
+        <li><strong>Fotógrafa de retrato feminino</strong> — gera conteúdo + serviço pras clientes</li>
+        <li><strong>Vinícolas pequenas / sommelier</strong> — pra ambientação de eventos</li>
+        <li><strong>Profissionais convidadas pra workshops</strong> — psicóloga (autoestima), planejadora financeira (finanças pra mulher), nutricionista, professora de yoga/pilates</li>
+        <li><strong>Cafeterias e doceria</strong> — sedes alternativas de mini-eventos descentralizados</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 12px;">
+    <strong>Critério de seleção de parceira:</strong> não é "qualquer um que queira aparecer". É <em>"essa parceira atende um interesse real da mulher de PG/região que a Majenna sozinha não atende, e o nível dela é compatível com a curadoria da Majenna"</em>. Parceira ruim dilui marca. Carol decide quem entra — vira <strong>editora da comunidade</strong>, não apenas dona de loja.
+  </div>
+
+  <div class="insight" style="margin-top: 12px;">
+    <strong>4. Marca registrada do formato + identidade visual</strong><br>
+    Registrar nome do evento (ex: <em>"Encontros Majenna"</em> ou <em>"Tardes Majenna"</em>) como marca. Criar identidade visual única (paleta, tipografia, hashtag #encontrosmajenna). Quando Via Rose copiar, o mercado lembra: <em>"ah, isso é o estilo Majenna"</em>. Mesmo se ela fizer melhor, a paternidade já é da Majenna.
+  </div>
+
+  <h3>3 freios estruturais que vão atrasar a Via Rose</h3>
+  <ul>
+    <li><strong>Já tá no piloto automático</strong>: ela já tem rotina rodando (loja + Demi + site). Mudar dá trabalho — empresa estabelecida demora pra mudar de rumo.</li>
+    <li><strong>Dependência da Demi</strong>: a Demi não pode estar em todo evento. Se ela for refém de uma só influencer pra evento, ela só consegue rodar 1x por semestre.</li>
+    <li><strong>Identidade percebida travada</strong>: ela já é <em>"a loja da Demi"</em>. Reposicionar pra <em>"experiência multi-categoria"</em> custa tempo, dinheiro e percepção pública. Não é trocar a vitrine.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>A janela de oportunidade: 6-12 meses</strong><br>
+    Esse é o tempo realista pra Majenna ocupar o espaço mental antes da Via Rose mexer. Os primeiros 6 meses precisam ser <strong>agressivos</strong>: 2 eventos grandes, grupo VIP com 300+ pessoas ativas, marca com várias linhas lançada, parceiros locais fechados. Em 12 meses, mesmo que Via Rose copie, mercado já vai associar o formato à Majenna.
+  </div>
+
+  <div class="danger">
+    <strong>Se a Via Rose copiar mesmo assim — plano de reação de reação</strong>
+    <ul style="margin-top: 8px; margin-bottom: 0;">
+      <li>Não imitar de volta. Subir o jogo (próxima versão).</li>
+      <li>Acionar a exclusividade da Glow publicamente — "exclusivo aqui na Majenna".</li>
+      <li>Postar a história das origens: "fizemos o primeiro evento em [data]; agora outras lojas estão se inspirando — fico feliz que estamos elevando o mercado".</li>
+      <li>Nunca disputar preço. Sempre subir o nível de experiência.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 8 (ANTIGA 7) -->
+<div class="step" id="s9">
+  <h2><span class="step-number">9</span>Várias linhas dentro da Majenna (não só conceitual)</h2>
+
+  <p>Uma trava que a Carol precisa quebrar: ela enxerga a Majenna como <strong>"loja de peças conceituais"</strong> e ponto. Esse limite mental impede crescimento. A solução não é abandonar o conceito — é entender que <strong>Majenna é uma marca-mãe, não um único tipo de produto</strong>.</p>
+
+  <h3>O modelo: 1 marca-mãe + 3 sub-linhas</h3>
+  <table class="stack-mobile">
+    <thead>
+      <tr><th>Linha</th><th>Pra quem</th><th>Tipo de peça</th><th>Margem alvo</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Majenna</strong> (linha principal)</td>
+        <td>Cliente que valoriza autoral, paga por curadoria</td>
+        <td>Peças conceituais, exclusivas, tamanho único</td>
+        <td>Alta (50%+)</td>
+      </tr>
+      <tr>
+        <td><strong>Majenna Basics</strong></td>
+        <td>Cliente que quer básica de qualidade pra usar dia a dia</td>
+        <td>Camiseta, calça preta, vestido reto — peças atemporais</td>
+        <td>Média (35-45%)</td>
+      </tr>
+      <tr>
+        <td><strong>Majenna Outlet</strong></td>
+        <td>Cliente sensível a preço, quer marca mas paga menos</td>
+        <td>Peças paradas + temporadas anteriores com 30-50% off</td>
+        <td>Baixa (20-30%), mas gira capital empatado</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    <strong>Por que isso funciona:</strong> hoje a Carol perde 3 públicos:
+    <ol style="margin-top: 8px; margin-bottom: 0;">
+      <li>Quem queria comprar mas a peça era cara demais (vai pra Via Rose ou Shein)</li>
+      <li>Quem queria uma básica boa pra combinar (não acha na Majenna conceitual)</li>
+      <li>Quem tem dinheiro mas quer barganhar (não vê liquidação na Majenna)</li>
+    </ol>
+    Com 3 sub-linhas, ela captura os 3 sem diluir o conceito principal.
+  </div>
+
+  <h3>Como NÃO diluir a marca</h3>
+  <ul>
+    <li>Cada sub-linha tem seu próprio "tom" visual (mas mantém a tipografia/cor da Majenna)</li>
+    <li>Posts no Instagram principais ficam pra <strong>Majenna</strong>; Basics e Outlet aparecem em destaque/highlight separado</li>
+    <li>No grupo VIP, marca claramente: "🌿 Drop Majenna Basics", "🏷️ Outlet relâmpago", "✨ Majenna autoral"</li>
+    <li>Não anuncia Outlet onde anuncia Majenna conceitual — públicos diferentes, anúncios diferentes</li>
+  </ul>
+
+  <h3>Por onde começar</h3>
+  <ol>
+    <li><strong>Mês 1:</strong> só linha principal. Não fragmenta nada ainda.</li>
+    <li><strong>Mês 2:</strong> lança <strong>Majenna Outlet</strong> primeiro — gira o que tá parado, gera caixa rápido, valida demanda por preço menor sem ter que comprar nada novo.</li>
+    <li><strong>Mês 3-4:</strong> com o caixa do Outlet, lança <strong>Majenna Basics</strong> — comprando pequenas quantidades de fornecedor de básica (mercado bem servido em PG/SP).</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Referência mental:</strong> pense em Zara → Zara Home, Zara Kids; ou Renner → Camicado. Marca-mãe vira chapéu de várias linhas. Não é "outras empresas dentro da empresa" — é <em>a mesma empresa atendendo públicos diferentes</em>.
+  </div>
+</div>
+
+<!-- 8 (antiga 7) -->
+<div class="step" id="s10">
+  <h2><span class="step-number">10</span>Cadastro das clientes — planilha simples que vale ouro</h2>
+
+  <p>Sem cadastro, cada venda é um "tchau, valeu". Com cadastro, cada venda vira 3-5 vendas ao longo do ano. Não precisa de sistema sofisticado — começa com Google Sheets.</p>
+
+  <h3>Campos da planilha (mínimo viável)</h3>
+  <ul>
+    <li><strong>Nome</strong></li>
+    <li><strong>WhatsApp</strong></li>
+    <li><strong>Aniversário</strong> (dia e mês) — ativo de ouro</li>
+    <li><strong>Tamanho que veste</strong></li>
+    <li><strong>Estilo preferido</strong> (livre: "minimalista", "colorido", "alfaiataria")</li>
+    <li><strong>Última compra</strong> (data + peça)</li>
+    <li><strong>Indicada por</strong> (rastreia rede de indicações)</li>
+    <li><strong>Total gasto na loja</strong> (total que a cliente gasta com você ao longo do tempo)</li>
+  </ul>
+
+  <h3>3 ações automatizáveis com esses dados</h3>
+  <ol>
+    <li><strong>Aniversário da cliente:</strong> mensagem personalizada + cupom 10% off (até final do mês). Custo zero, gera recompra.</li>
+    <li><strong>Cliente sem compra há 60 dias:</strong> "estou separando uma peça pensando em você" + foto. Reativação ativa.</li>
+    <li><strong>Top 10 clientes (total que a cliente gasta com você ao longo do tempo alto):</strong> convite VIP pra eventos antes do público geral. Status virando lealdade.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Dica de coleta:</strong> no evento, ter uma plaquinha "cadastre seu aniversário e ganhe um cupom de 10%" — quem topa entrega tudo. Estimativa: 60-80% das presentes cadastram.
+  </div>
+</div>
+
+<!-- 8 -->
+<div class="step" id="s11">
+  <h2><span class="step-number">11</span>O dia do evento — o pitch da Carol</h2>
+
+  <p>Esse momento é onde tudo se materializa. Carol não pode improvisar. Precisa de uma fala curta, sincera e clara — decorada.</p>
+
+  <h3>Estrutura da fala (3-4 minutos no máximo)</h3>
+  <ol>
+    <li><strong>Agradecimento</strong> (30s): "Obrigada por estarem aqui. Vocês são as primeiras a participar de algo que eu venho construindo: uma curadoria de roupa que junta gente que gosta de se vestir bem com gente que gosta de se cuidar."</li>
+    <li><strong>O propósito</strong> (1 min): por que ela escolheu roupa conceitual, como ela seleciona as peças, por que vale a pena se vestir com identidade.</li>
+    <li><strong>O que tem hoje aqui</strong> (1 min): peças exclusivas que <strong>ninguém mais em Ponta Grossa vai ter</strong>, pré-coleção que ainda nem chegou no Brasil — e <strong>aviso de escassez</strong>: "essa peça ali, só tem 4 unidades. Quando acabou, acabou".</li>
+    <li><strong>A oferta do dia</strong> (30s): "Quem comprar acima de R$ 600 hoje ganha uma consultoria de estilo gratuita comigo + um cupom de 15% pra próxima compra. Quem indicar uma amiga pra entrar no grupo VIP ganha R$ 50 em crédito."</li>
+    <li><strong>O convite final</strong> (15s): "Antes de saírem, peço um favor: cadastrem nome, WhatsApp e aniversário ali na mesa. Eu prometo que vai valer a pena."</li>
+  </ol>
+
+  <div class="insight">
+    <strong>O segredo:</strong> Carol tem que parecer que tá <em>compartilhando algo seu</em>, não <em>vendendo</em>. As mulheres percebem na hora a diferença. Ensaiar a fala antes 3-4 vezes com Giulia ouvindo faz diferença gigante.
+  </div>
+
+  <h3>Cronograma D-30 ao D+7 (resumo executivo)</h3>
+  <ul class="timeline">
+    <li><span class="timeline-when">D-30</span>Definir data com Giulia + alinhar com Demi (custo, vídeos, datas de gravação).</li>
+    <li><span class="timeline-when">D-25</span>Gravar os 3 vídeos com a Demi (todos no mesmo dia, agendar).</li>
+    <li><span class="timeline-when">D-20</span>Criar grupo VIP no WhatsApp + criar landing simples de cadastro.</li>
+    <li><span class="timeline-when">D-15</span>Começar a rodar tráfego pago do vídeo 1 (chamada pro grupo). Meta: 200 cadastros até D-7.</li>
+    <li><span class="timeline-when">D-10</span>Postar pré-coleção no grupo pela 1ª vez (testar engajamento).</li>
+    <li><span class="timeline-when">D-7</span>Trocar tráfego pago pro vídeo 2 (chamada pro evento). Convite formal no grupo.</li>
+    <li><span class="timeline-when">D-3</span>Confirmação individual com top 30 clientes via WhatsApp. Ensaiar pitch.</li>
+    <li><span class="timeline-when">D-1</span>Última chamada no grupo + último anúncio. Setup do espaço com Giulia.</li>
+    <li><span class="timeline-when">D0</span><strong>EVENTO.</strong> Vídeo 3 ao vivo nas redes durante.</li>
+    <li><span class="timeline-when">D+1</span>Mensagem de obrigada no grupo + foto do evento + revelação da próxima ação.</li>
+    <li><span class="timeline-when">D+7</span>Cadastrar tudo no CRM. Análise: o que vendeu, quem comprou, quem indicou. Planejar próximo ciclo.</li>
+  </ul>
+</div>
+
+<!-- 12: CHECKLIST -->
+<div class="step" id="s12">
+  <h2><span class="step-number">12</span>Checklist completo — passo a passo da implementação</h2>
+
+  <p>Tudo que falamos virou tarefa concreta aqui embaixo. Clica na caixinha pra marcar como feito — fica salvo no seu celular automaticamente. Quando voltar aqui, suas marcações continuam.</p>
+
+  <div class="progress-box">
+    <div style="font-size: 22px;">📊</div>
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" id="progress-bar"></div>
+    </div>
+    <div class="progress-text" id="progress-text">0 / 0</div>
+    <button class="reset-btn" onclick="resetChecklist()">Resetar</button>
+  </div>
+
+  <!-- FASE 1 -->
+  <div class="checklist-phase">
+    <div class="checklist-phase-title">Fase 1 — Fundação <small>(antes de qualquer outra coisa)</small></div>
+    <div class="check-item"><input type="checkbox" id="c1-1"><label for="c1-1">Conversar com a Giulia (Glow) e fechar parceria: ela só faz evento de roupa com a Majenna, Majenna só faz parceria de estética com a Glow. Acordo escrito (pode ser por WhatsApp).</label></div>
+    <div class="check-item"><input type="checkbox" id="c1-2"><label for="c1-2">Definir a data do primeiro evento (entre 30 e 60 dias à frente).</label></div>
+    <div class="check-item"><input type="checkbox" id="c1-3"><label for="c1-3">Escolher um nome bonito pro formato do evento (ex: "Encontros Majenna", "Tardes Majenna").</label></div>
+    <div class="check-item"><input type="checkbox" id="c1-4"><label for="c1-4">Pesquisar custo de registrar esse nome como marca no INPI (ou pedir pra um advogado amigo) — protege contra cópia.</label></div>
+    <div class="check-item"><input type="checkbox" id="c1-5"><label for="c1-5">Criar o grupo VIP no WhatsApp + gerar link público de convite.</label></div>
+    <div class="check-item"><input type="checkbox" id="c1-6"><label for="c1-6">Criar uma planilha simples no Google Sheets pra cadastrar clientes (nome, WhatsApp, aniversário, tamanho, estilo, última compra, indicada por, total gasto).</label></div>
+  </div>
+
+  <!-- FASE 2 -->
+  <div class="checklist-phase">
+    <div class="checklist-phase-title">Fase 2 — Rede de afiliadas <small>(semanas 1 a 4)</small></div>
+    <div class="check-item"><input type="checkbox" id="c2-1"><label for="c2-1">Listar 20 candidatas a afiliada (planilha com @, nº seguidores, % de interação, estilo, contato).</label></div>
+    <div class="check-item"><input type="checkbox" id="c2-2"><label for="c2-2">Mandar DM pras 10 melhores usando o script pronto (seção 3 do documento).</label></div>
+    <div class="check-item"><input type="checkbox" id="c2-3"><label for="c2-3">Conversar por WhatsApp com quem respondeu. Fechar com 5 a 8 afiliadas.</label></div>
+    <div class="check-item"><input type="checkbox" id="c2-4"><label for="c2-4">Mandar contrato simples (pode ser por WhatsApp): cupom único, comissão 10-15%, mínimo de conteúdo, cláusula de não trabalhar com Via Rose.</label></div>
+    <div class="check-item"><input type="checkbox" id="c2-5"><label for="c2-5">Enviar permuta inicial (1 a 3 peças) escolhidas em conjunto com a afiliada.</label></div>
+    <div class="check-item"><input type="checkbox" id="c2-6"><label for="c2-6">Validar primeiros conteúdos de cada afiliada antes da publicação (mantém o tom).</label></div>
+  </div>
+
+  <!-- FASE 3 -->
+  <div class="checklist-phase">
+    <div class="checklist-phase-title">Fase 3 — Demi e gravações <small>(30 a 25 dias antes do evento)</small></div>
+    <div class="check-item"><input type="checkbox" id="c3-1"><label for="c3-1">Negociar com a Demi: contrato pontual (não fidelidade mensal), preço por pacote.</label></div>
+    <div class="check-item"><input type="checkbox" id="c3-2"><label for="c3-2">Fechar contrato com 3 cláusulas obrigatórias: uso vitalício dos 3 vídeos, uso em tráfego pago, e Demi não promove Via Rose por X dias antes/depois do evento.</label></div>
+    <div class="check-item"><input type="checkbox" id="c3-3"><label for="c3-3">Agendar o dia de gravação (todos os 3 vídeos no mesmo dia, é mais barato).</label></div>
+    <div class="check-item"><input type="checkbox" id="c3-4"><label for="c3-4">Gravar os 3 vídeos com a Demi: chamada pro grupo VIP / chamada pro evento / ao vivo no dia.</label></div>
+    <div class="check-item"><input type="checkbox" id="c3-5"><label for="c3-5">Aprovar os vídeos finais com a Demi e receber os arquivos.</label></div>
+  </div>
+
+  <!-- FASE 4 -->
+  <div class="checklist-phase">
+    <div class="checklist-phase-title">Fase 4 — Pré-evento <small>(20 dias até a véspera)</small></div>
+    <div class="check-item"><input type="checkbox" id="c4-1"><label for="c4-1">Combinar com fornecedor: ele segura 8 a 12 peças até a terça (pra pré-coleção no grupo).</label></div>
+    <div class="check-item"><input type="checkbox" id="c4-2"><label for="c4-2">Postar a pré-coleção no grupo VIP pela primeira vez (testar como o pessoal reage).</label></div>
+    <div class="check-item"><input type="checkbox" id="c4-3"><label for="c4-3">Subir o vídeo 1 da Demi em tráfego pago (chamada pro grupo). Começa 15 dias antes. Meta: 200 cadastros no grupo.</label></div>
+    <div class="check-item"><input type="checkbox" id="c4-4"><label for="c4-4">Trocar pro vídeo 2 (chamada pro evento) 7 dias antes. Convite formal no grupo.</label></div>
+    <div class="check-item"><input type="checkbox" id="c4-5"><label for="c4-5">3 dias antes: confirmar individualmente top 30 clientes via WhatsApp.</label></div>
+    <div class="check-item"><input type="checkbox" id="c4-6"><label for="c4-6">3 dias antes: ensaiar a fala do dia (3-4 vezes, com a Giulia ouvindo).</label></div>
+    <div class="check-item"><input type="checkbox" id="c4-7"><label for="c4-7">Véspera: última chamada no grupo + setup do espaço com a Giulia.</label></div>
+    <div class="check-item"><input type="checkbox" id="c4-8"><label for="c4-8">Véspera: imprimir lista de cadastradas no grupo VIP pra controle de entrada.</label></div>
+    <div class="check-item"><input type="checkbox" id="c4-9"><label for="c4-9">Véspera: imprimir QR code do grupo VIP em A4 e colocar em 3-4 pontos do espaço.</label></div>
+  </div>
+
+  <!-- FASE 5 -->
+  <div class="checklist-phase">
+    <div class="checklist-phase-title">Fase 5 — Dia do evento</div>
+    <div class="check-item"><input type="checkbox" id="c5-1"><label for="c5-1">Chegar 1h antes pra setup final (peças no provador, bebida, música, QR codes).</label></div>
+    <div class="check-item"><input type="checkbox" id="c5-2"><label for="c5-2">Ter alguém na entrada conferindo a lista do grupo VIP (cria sensação de exclusivo).</label></div>
+    <div class="check-item"><input type="checkbox" id="c5-3"><label for="c5-3">+30 min: apresentação da pré-coleção (Carol fala a estrutura ensaiada).</label></div>
+    <div class="check-item"><input type="checkbox" id="c5-4"><label for="c5-4">+1h: mini-procedimento da Giulia (Glow) — atrai público dela.</label></div>
+    <div class="check-item"><input type="checkbox" id="c5-5"><label for="c5-5">+1:30h: abertura do provador, vendas presenciais.</label></div>
+    <div class="check-item"><input type="checkbox" id="c5-6"><label for="c5-6">Durante: gravar vídeo 3 da Demi ao vivo nas redes (chama "tá rolando agora").</label></div>
+    <div class="check-item"><input type="checkbox" id="c5-7"><label for="c5-7">Mesa de cadastro: pegar nome + WhatsApp + aniversário de TODAS as presentes (oferecer 10% pra quem cadastrar é a chave).</label></div>
+    <div class="check-item"><input type="checkbox" id="c5-8"><label for="c5-8">+3h: encerramento com revelação da próxima ação (cupom exclusivo, próximo evento).</label></div>
+    <div class="check-item"><input type="checkbox" id="c5-9"><label for="c5-9">Foto oficial com a Demi (se ela estiver presente).</label></div>
+  </div>
+
+  <!-- FASE 6 -->
+  <div class="checklist-phase">
+    <div class="checklist-phase-title">Fase 6 — Pós-evento <small>(7 dias depois)</small></div>
+    <div class="check-item"><input type="checkbox" id="c6-1"><label for="c6-1">Dia +1: mensagem de obrigada no grupo + foto bonita do evento.</label></div>
+    <div class="check-item"><input type="checkbox" id="c6-2"><label for="c6-2">Dia +1: mandar mensagem individual pras top clientes que estiveram presentes.</label></div>
+    <div class="check-item"><input type="checkbox" id="c6-3"><label for="c6-3">Dia +3: compilar fotos e fazer post no Instagram (1 carrossel + 1 reel).</label></div>
+    <div class="check-item"><input type="checkbox" id="c6-4"><label for="c6-4">Dia +7: passar todos os cadastros do evento pra planilha do CRM.</label></div>
+    <div class="check-item"><input type="checkbox" id="c6-5"><label for="c6-5">Dia +7: analisar resultado (quanto vendeu, quem comprou, quem indicou, quais cupons mais usados).</label></div>
+    <div class="check-item"><input type="checkbox" id="c6-6"><label for="c6-6">Dia +7: pagar comissão das afiliadas pelos cupons usados.</label></div>
+    <div class="check-item"><input type="checkbox" id="c6-7"><label for="c6-7">Dia +7: planejar próximo ciclo (próximo evento em 60-90 dias com formato V2).</label></div>
+  </div>
+
+  <!-- FASE 7 -->
+  <div class="checklist-phase">
+    <div class="checklist-phase-title">Fase 7 — Crescimento contínuo <small>(rotina mensal pra sempre)</small></div>
+    <div class="check-item"><input type="checkbox" id="c7-1"><label for="c7-1">Manter ritmo do grupo VIP: 4 mensagens por semana com o mix planejado (2 ofertas + 1 dica de moda + 1 conteúdo Glow).</label></div>
+    <div class="check-item"><input type="checkbox" id="c7-2"><label for="c7-2">Toda segunda-feira: postar a pré-coleção da semana no grupo. Vender terça. Comprar do fornecedor quarta.</label></div>
+    <div class="check-item"><input type="checkbox" id="c7-3"><label for="c7-3">Todo início de mês: mandar mensagem de aniversário + cupom 10% pras aniversariantes do mês.</label></div>
+    <div class="check-item"><input type="checkbox" id="c7-4"><label for="c7-4">Toda semana: identificar clientes sem comprar há 60 dias e mandar mensagem de reativação ("separei essa peça pensando em você").</label></div>
+    <div class="check-item"><input type="checkbox" id="c7-5"><label for="c7-5">Mês 2: lançar Majenna Outlet (girar peças paradas com 30-50% off).</label></div>
+    <div class="check-item"><input type="checkbox" id="c7-6"><label for="c7-6">Mês 3-4: lançar Majenna Basics (peças atemporais, fornecedor de básica).</label></div>
+    <div class="check-item"><input type="checkbox" id="c7-7"><label for="c7-7">A cada novo evento: adicionar 1 nova parceira de categoria diferente (joalheria, perfumaria, lingerie, etc).</label></div>
+    <div class="check-item"><input type="checkbox" id="c7-8"><label for="c7-8">A cada 60-90 dias: novo evento com upgrade no formato (V2, V3, V4...). Sempre 1 versão à frente da Via Rose.</label></div>
+    <div class="check-item"><input type="checkbox" id="c7-9"><label for="c7-9">Acompanhar resultados das afiliadas: renovar com as que performam, trocar as que não estão entregando.</label></div>
+  </div>
+
+  <div class="insight">
+    <strong>Dica de uso:</strong> não tenta fazer tudo em paralelo. Vai marcando da Fase 1 pra frente. As fases 1-2 dão a fundação, 3-4 preparam o evento, 5-6 são o evento em si, e a fase 7 é a rotina que faz tudo crescer no longo prazo. Volta sempre nesse checklist antes de cada novo ciclo de evento.
+  </div>
+</div>
+
+<footer>
+  Estratégia do Evento Majenna + Glow · Documento de execução · Ponta Grossa
+</footer>
+
+</div>
+
+<script>
+  const CHECKLIST_KEY = 'majenna-checklist-v1';
+
+  function loadChecklist() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '{}');
+      document.querySelectorAll('.check-item input[type="checkbox"]').forEach(box => {
+        if (saved[box.id]) box.checked = true;
+      });
+    } catch (e) {}
+    updateProgress();
+  }
+
+  function saveChecklist() {
+    const state = {};
+    document.querySelectorAll('.check-item input[type="checkbox"]').forEach(box => {
+      if (box.checked) state[box.id] = true;
+    });
+    try { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function updateProgress() {
+    const boxes = document.querySelectorAll('.check-item input[type="checkbox"]');
+    const checked = Array.from(boxes).filter(b => b.checked).length;
+    const total = boxes.length;
+    const pct = total > 0 ? (checked / total) * 100 : 0;
+    const bar = document.getElementById('progress-bar');
+    const text = document.getElementById('progress-text');
+    if (bar) bar.style.width = pct + '%';
+    if (text) text.textContent = checked + ' / ' + total;
+  }
+
+  function resetChecklist() {
+    if (!confirm('Tem certeza? Isso vai desmarcar TODAS as tarefas.')) return;
+    document.querySelectorAll('.check-item input[type="checkbox"]').forEach(b => b.checked = false);
+    try { localStorage.removeItem(CHECKLIST_KEY); } catch (e) {}
+    updateProgress();
+  }
+  window.resetChecklist = resetChecklist;
+
+  document.querySelectorAll('.check-item input[type="checkbox"]').forEach(box => {
+    box.addEventListener('change', () => {
+      saveChecklist();
+      updateProgress();
+    });
+  });
+
+  loadChecklist();
+</script>
+
+</body>
+</html>
